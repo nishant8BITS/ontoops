@@ -116,6 +116,86 @@ The first four test knowledge and integration. The last tests a future operation
 
 Explain in your own words the difference between entity, class, individual, source record and identity. Explain why a primary key does not by itself establish real-world identity.
 
+## Learning recap — 15 December 2026
+
+Progress: Lessons 1–3 covered (six of the fifteen foundational concepts). These notes capture our conceptual understanding and design decisions, not a completed implementation.
+
+### 1. Six concepts to remember
+
+| Concept | Mental model | Example |
+|---|---|---|
+| Entity | A thing we refer to in the domain | A particular organization |
+| Identity | What establishes sameness and distinctness across time and representations | A company can change its name without becoming a different legal organization |
+| Class | A category of individuals | Organization |
+| Individual | A particular member of a class | A hypothetical organization, Carrier A |
+| Data property | Connects an individual to a literal value | Invoice amount = 900 |
+| Object property | Connects individuals | Invoice issuedBy Carrier A |
+
+An entity is not its database record. Multiple records may denote the same entity, and similar names do not prove identity. Entity resolution requires evidence.
+
+### 2. Important modeling principles
+
+**Kinds versus roles.** A carrier can be a supplier to one organization and a customer of another without changing identity. Supplier and Customer are contextual roles. They can also be represented as classes defined by relationship-based conditions when useful. A role is the capacity in which an entity participates; a relationship connects entities; an activity describes what happens.
+
+**Relationship reification.** Start with a simple relationship such as Carrier A suppliesTo Buyer B. If we need to describe an agreement's start/end dates, status, contract, obligations, or independently reference and distinguish multiple arrangements, introduce a SupplyRelationship class and instances. Some graph models support edge properties directly; an entity is a semantic design choice, not a requirement merely because a relationship has attributes.
+
+**Literal versus entity.** A shipment's origin can begin as the string "Berlin" if the only requirement is display. If the system must identify cities, connect them to countries, distinguish places with the same name or reason about tariff zones, a City individual may be more appropriate. Additional properties alone are not the deciding factor: identity, relationships, meaning and intended use matter.
+
+**Avoid premature abstraction.** Model enough of the domain to answer the questions that matter. Don't attempt to model every possible detail of reality in advance.
+
+### 3. Competency questions drive modeling granularity
+
+Competency questions describe what a system using the ontology should be able to answer. They serve as design requirements and can become regression tests.
+
+| Version | Competency question | Model |
+|---|---|---|
+| v1 | Where did this shipment originate? | origin = "Berlin" |
+| v2 | Which shipments originated in Germany? | Shipment hasOrigin City; City locatedIn Country |
+| v3 | Which tariff zone and applicable agreement govern this shipment? | City linked to tariff zones; relevant agreements, service scope and effective dates modeled |
+
+The last version is illustrative: a city can belong to different tariff zones under different agreements or periods, so a universal City-to-zone link may be insufficient.
+
+### 4. Ontology evolution
+
+We cannot anticipate every competency question. Ontology engineering is iterative:
+
+Identify questions → model → validate → discover gaps → evolve → repeat.
+
+Evolution may entail adding classes, changing definitions, refining relationships and axioms, replacing literal values with entity references, or deprecating concepts.
+
+Version the ontology, record the rationale for changes, update mappings and instance data where necessary, and retest competency questions, inferences and agent behavior. Maintain semantic compatibility deliberately.
+
+### 5. Agentic AI implications
+
+- Resolve identity before retrieving contracts or performing financial actions.
+- Represent contextual relationships when an agent must distinguish obligations, dates and counterparties.
+- Explicit relationships enable deterministic navigation and reasoning instead of relying solely on an LLM's interpretation of text.
+- An ontology provides semantics; reliable action execution still requires current facts, business logic, authorization and feedback.
+
+### 6. Questions for active recall
+
+Try answering without looking at the notes:
+
+1. Why is a primary key not necessarily a real-world identity?
+2. Can one individual belong to multiple classes? Give a contextual role example.
+3. When would you turn a suppliesTo relationship into a SupplyRelationship entity?
+4. When is a city name sufficiently represented as a string?
+5. How do competency questions determine ontology scope and granularity?
+6. What needs to be retested after an ontology evolves?
+7. Does a MonetaryAmount need its own independent real-world identity to be useful as a structured value concept? Compare separate amount/currency properties with a MonetaryAmount value object. (Open question to revisit.)
+
+### Remaining Chapter 1 lessons
+
+- [x] Lesson 1 — Entity and Identity
+- [x] Lesson 2 — Classes and Individuals
+- [x] Lesson 3 — Properties and Relationships
+- [ ] Lesson 4 — Taxonomy and Mereology (IS-A vs PART-OF)
+- [ ] Lesson 5 — Roles (deeper treatment)
+- [ ] Lesson 6 — Events, State and Time
+- [ ] Lesson 7 — Axioms, Constraints and Inference
+
+Roles and logical inference have been introduced informally but are not yet studied in depth. No formal ontology language, storage engine or agent implementation is needed for these conceptual exercises.
+
 ## References
 
 - [Ontology Development 101](https://protege.stanford.edu/publications/ontology_development/ontology101-noy-mcguinness.html)
@@ -123,4 +203,4 @@ Explain in your own words the difference between entity, class, individual, sour
 
 ## Next lesson
 
-Classes, individuals, properties and relationships: distinguish a concept from its instances and explore when a relationship should become an entity in its own right.
+Lesson 4 — Taxonomy and Mereology: distinguish classification (IS-A) from part-whole relationships (PART-OF), and examine which inferences are justified by each.
