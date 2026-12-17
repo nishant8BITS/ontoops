@@ -184,7 +184,7 @@ Try answering without looking at the notes:
 6. What needs to be retested after an ontology evolves?
 7. Does a MonetaryAmount need its own independent real-world identity to be useful as a structured value concept? Compare separate amount/currency properties with a MonetaryAmount value object. (Open question to revisit.)
 
-### Remaining Chapter 1 lessons
+### Progress at the end of 15 December
 
 - [x] Lesson 1 — Entity and Identity
 - [x] Lesson 2 — Classes and Individuals
@@ -196,11 +196,132 @@ Try answering without looking at the notes:
 
 Roles and logical inference have been introduced informally but are not yet studied in depth. No formal ontology language, storage engine or agent implementation is needed for these conceptual exercises.
 
+## Learning recap — Lessons 4–7 (16–17 December 2026)
+
+### Lesson 4 — Taxonomy and Mereology
+
+Taxonomy organizes kinds of things through subclass (IS-A) relationships; mereology studies parts and wholes. An invoice is a financial document, whereas an invoice line is a component of an invoice, not a kind of invoice.
+
+| Relationship | Example | Reasoning consequence |
+|---|---|---|
+| subclassOf | RateOvercharge → Overcharge → Discrepancy | Every RateOvercharge is a Discrepancy |
+| partOf | Piston P1 → Engine E1 → Car C1 | P1 is part of C1 under transitive parthood at the same time |
+| directPartOf | Piston P1 → Engine E1 | P1 is not necessarily a direct part of C1 |
+| worksIn | John → Finance Department | Does not establish legal employment by the parent company |
+| employedBy | John → Company XYZ | Expresses a distinct employment relationship |
+
+**Learning insight:** John and a car engine can both retain identity when detached from a whole. Independent identity is therefore not the deciding factor when distinguishing membership from composition. Use relationships that capture the intended business semantics. Membership may be modeled as a specialized form of parthood in some ontologies, but employment, assignment and structural composition should not be conflated.
+
+John worksIn Finance and Finance partOf ABC do not entail John employedBy ABC: he could be an external consultant. Transitivity or a property chain must be justified by the meaning of its relations, not by graph connectivity alone. Never infer authorization from a structural link.
+
+### Lesson 5 — Roles
+
+A role describes the capacity in which an entity participates in a context. One organization can supply one buyer and purchase from another without changing identity.
+
+OntoClean distinguishes rigidity (membership essential to every instance) from anti-rigidity (every instance can cease belonging while retaining identity). Person is a typical rigid kind in this modeling framework; Student is a typical anti-rigid role. Teenager is an anti-rigid phase, not a social role. Anti-rigidity alone does not establish a role; contextual dependence matters.
+
+Roles may be represented as classes, relationships, or explicit assignment entities. For example, Supplier can be a role class defined by an appropriate supply relationship. Preserve the counterparty and time when relevant.
+
+**Learning insight:** a plain job-title string cannot adequately answer historical approval questions. Reify an assignment when we need to independently describe its participant, context, validity and authority.
+
+```yaml
+roleAssignment: RA-001
+assignedTo: Sarah
+role: FinanceManager
+organization: CompanyABC
+validFrom: 2026-01-01
+validUntilExclusive: 2026-06-01
+approvalLimit:
+  value: 10000
+  currency: EUR
+```
+
+This is illustrative pseudo-YAML, not a standard. For historical approval checks, evaluate the assignment and applicable policy at the approval time, not the current role. Other policies (scope, revocation, segregation of duties, currency, etc.) may apply. Role, responsibility, and authority are distinct; authorization is enforced by the runtime. In a richer model, policy and permission grants have their own versions and validity.
+
+### Lesson 6 — Events, State and Time
+
+| Concept | Question | Example |
+|---|---|---|
+| Observation | What evidence was available? | An audit found a discrepancy |
+| Decision | What was chosen, and with what recorded justification? | Approve under tolerance policy |
+| Action | What operation was requested or performed? | Request invoice approval |
+| Event | What occurred? | InvoiceApproved, or ApprovalRejected |
+| State | What holds at a particular time? | Invoice is approved |
+
+**Learning insight:** storing only the latest status loses the path to that state. Historical events may capture participants, timestamps, state changes and evidence. A failed operation must not generate a success event. Event modeling does not require an event-sourced database architecture.
+
+A DecisionRecord preserves a choice, decision maker, timestamp, evidence, applicable policy version, and recorded rationale; alternatives and outcomes can be linked when known. Decisions can exist without successful execution. Do not invent historical rationales or assume the record is an exhaustive account of reasoning.
+
+**Two temporal dimensions:** a shipment was delivered January 10, but evidence arrived January 20. Both dates matter. Valid time is when a fact applies in the modeled world; transaction time is when a version is stored as knowledge. Receipt time and recording time may differ. At the January 15 audit, delivery was already real but not yet confirmed to the system.
+
+A retroactive rate correction illustrates bitemporality: on January 1 the system recorded EUR 10 effective January 1; on February 1 it recorded a correction to EUR 8 effective January 1. Preserve both recorded versions so we can query what was believed for a business date as of a knowledge date. Two timestamps alone are not full bitemporal history; corrections and version intervals must be retained.
+
+### Lesson 7 — Axioms, Constraints and Inference
+
+| Concept | Example |
+|---|---|
+| Axiom | Every Overcharge is a Discrepancy |
+| Assertion | DISC-123 is an Overcharge |
+| Inference | DISC-123 is a Discrepancy |
+| Data validation constraint | Each invoice record must identify an issuer |
+| Operational policy | Submit verified claims only within granted authority |
+
+Axioms define the permitted interpretations of a model; assertions can themselves be axioms in a formal ontology. Inference derives consequences that follow from premises, not merely plausible predictions. Valid inference can still have false conclusions if its premises are factually wrong.
+
+An OWL existential axiom requiring invoices to have issuers does not by itself reject an invoice with no recorded issuer: the issuer may be unknown. SHACL can enforce a minimum count on the available graph data. Logical consistency, data conformance, and action authorization are distinct. See the [OWL 2 Primer](https://www.w3.org/TR/owl2-primer/) and [SHACL](https://www.w3.org/TR/shacl/).
+
+**Open world:** missing information does not by itself establish falsity. **Closed world:** absence can be treated as false within a defined scope where completeness is assumed. A local closed-world assumption (LCWA) can apply to a particular dataset, relation, customer, workflow or time period without closing the entire ontology. This is an application-level reasoning choice, not a change to OWL's standard open-world semantics.
+
+**Learning insight:** no claim record in the local system does not prove that no external claim exists. A policy requiring exclusive submission through our system is not proof that everyone complies. Distinguish:
+- Fact: no matching claim was found in the checked source.
+- Completeness assumption: that source covers all relevant claims within a specified scope and time.
+- Policy: the action is permitted under specified conditions.
+- Runtime control: verifies current evidence and authorization, prevents duplicates (including concurrent attempts), and escalates uncertainty as required.
+
+A verified EUR 200 overcharge is not sufficient by itself to guarantee safe automatic submission. If completeness is uncertain, check relevant external sources or request review. Even under a valid closed-world assumption, enforce all other preconditions.
+
+### Chapter 1 design checklist
+
+- [x] Lesson 1 — Entity and Identity
+- [x] Lesson 2 — Classes and Individuals
+- [x] Lesson 3 — Properties and Relationships
+- [x] Lesson 4 — Taxonomy and Mereology
+- [x] Lesson 5 — Roles
+- [x] Lesson 6 — Events, State and Time
+- [x] Lesson 7 — Axioms, Constraints and Inference
+
+All 15 foundational concepts have been covered conceptually. No formal ontology or runtime is implemented yet.
+
+### Revision questions — Lessons 4–7
+
+1. Why is an invoice line not a subclass of Invoice?
+2. Which inference is justified by transitive parthood, and why is direct parthood different?
+3. Why doesn't working in a department imply employment by its parent organization?
+4. How do rigid kinds, anti-rigid roles and phases differ?
+5. Why separate a Role from a RoleAssignment? Which historical policy must be checked?
+6. Distinguish an attempted action, an event, a decision record and a state.
+7. Why preserve both business-time and knowledge-time versions of a corrected rate?
+8. What differs between an existential OWL axiom and a SHACL minimum-cardinality check?
+9. How does logically justified inference differ from LLM prediction?
+10. Why is an exclusive-submission policy not proof of data completeness? When can a scoped closed-world assumption justify a negative conclusion?
+11. What conditions still need to hold before an agent submits a claim?
+
+### Core principles to carry forward
+
+- Model meaning, identity and context before selecting technology.
+- Competency questions drive scope; expect ontology evolution.
+- Exact relationship semantics determine valid inference.
+- Preserve time, evidence, and decision context when required.
+- Separate unknown from false, completeness from policy, and reasoning from execution authority.
+
 ## References
 
 - [Ontology Development 101](https://protege.stanford.edu/publications/ontology_development/ontology101-noy-mcguinness.html)
 - [OWL 2 Primer](https://www.w3.org/TR/owl2-primer/)
+- [Mereology — Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/mereology/)
+- [An Overview of OntoClean — Guarino and Welty](https://www.loa-cnr.it/Papers/GuarinoWeltyOntoCleanv3.pdf)
+- [SHACL](https://www.w3.org/TR/shacl/)
 
 ## Next lesson
 
-Lesson 4 — Taxonomy and Mereology: distinguish classification (IS-A) from part-whole relationships (PART-OF), and examine which inferences are justified by each.
+Chapter 2 — Formal semantics and knowledge representation. Begin with propositions, predicates, variables, quantifiers and entailment, then translate our domain model into RDF, RDFS, OWL and SHACL.
