@@ -1,8 +1,23 @@
 # OntoOps
 
-**From first principles of ontology to reliable autonomous systems.**
+## Vision
 
-OntoOps is an experimental open-source learning project exploring domain semantics, knowledge graphs, business logic and governed actions as foundations for agentic AI.
+**We don't build the intelligence. We build the business understanding that intelligence operates on.**
+
+## Mission
+
+OntoOps is a semantic infrastructure layer that transforms fragmented business knowledge into a unified, queryable and machine-interpretable environment for AI agents.
+
+OntoOps is an experimental open-source learning and research project. Ontology is our starting point; semantic infrastructure is what we aspire to build. Existing agents are consumers, not a component we need to reinvent.
+
+## Scope
+
+- Integrate fragmented business knowledge from data, documents, code, business rules and recorded decisions.
+- Model meaning, identity, relationships, time, provenance and uncertainty; expose existing deterministic business capabilities without rewriting every calculation into an ontology.
+- Provide governed access through MCP, with API/SDK interfaces where useful. Keep the semantic core independent of the access protocol and model provider.
+- Start with read-only question answering over one synthetic invoice-auditing domain. Explore governed actions only as a later experiment.
+
+We do not aim to build a foundation model, general-purpose agent runtime or planning framework. No particular semantic language, graph store or implementation is mandatory.
 
 ## Learning approach
 
@@ -14,7 +29,7 @@ We start with a synthetic enterprise spend example and extract reusable abstract
 
 [Research question 01 — What is the architecture of an agent-native business?](research/01-agent-native-business-architecture.md)
 
-What is the minimum set of abstractions that lets AI agents understand a business, reason about it, act within it and improve over time? We investigate ontology as one candidate component, not a predetermined answer. Compare formal semantics and operational models against simpler baselines using the synthetic invoice auditing case.
+What is the minimum semantic infrastructure required to enable intelligent agents to understand and reason about a business reliably? We investigate ontology as one candidate component, not a predetermined answer, and compare representations using the same existing agent, tasks and underlying evidence. Governed operational capabilities are a later extension.
 
 ## Roadmap
 
@@ -28,7 +43,7 @@ See [ROADMAP.md](ROADMAP.md) for the curriculum and engineering milestones.
 - Make decisions traceable to evidence and policies.
 - Test competency questions, inference and operational behavior.
 - Use synthetic data and simulated external actions.
-- Prefer bounded autonomy with explicit escalation and stopping conditions.
+- Remain agent-agnostic and evidence-driven; require explicit authority and escalation for any simulated external action.
 
 ## Status
 
