@@ -10,6 +10,12 @@ Problem → first principles → history → formal semantics → implementation
 
 We start with a synthetic enterprise spend example and extract reusable abstractions only when justified by working examples.
 
+## Research direction
+
+[Research question 01 — What is the architecture of an agent-native business?](research/01-agent-native-business-architecture.md)
+
+What is the minimum set of abstractions that lets AI agents understand a business, reason about it, act within it and improve over time? We investigate ontology as one candidate component, not a predetermined answer. Compare formal semantics and operational models against simpler baselines using the synthetic invoice auditing case.
+
 ## Roadmap
 
 See [ROADMAP.md](ROADMAP.md) for the curriculum and engineering milestones.
