@@ -22,11 +22,13 @@ Acceptance: derive a subclass inference, distinguish missing facts from false fa
 
 References: [OWL 2 Primer](https://www.w3.org/TR/owl2-primer/), [SHACL](https://www.w3.org/TR/shacl/).
 
-## Phase 3 — Knowledge graphs and semantic integration (weeks 5–6)
+**Progress (2026-12-19):** [Conceptual chapter and Python experiments](learning/03-formal-semantics/01-formal-semantics-and-reasoning.md) complete; standards-based artifacts and their tests remain pending and will be built alongside Phase 3.
+
+## Phase 3 — Practical ontology engineering, knowledge graphs and semantic integration (weeks 5–6)
 
 Study SPARQL, TBox/ABox/RBox, mappings, virtual versus materialized graphs, entity resolution, provenance and temporal validity.
 
-Build: a queryable graph connected to synthetic relational data and contract evidence.
+Build: one synthetic FedEx-style carrier invoice auditing vertical slice for one fictional customer. Start with scope, competency questions, concepts and relationships; create RDF/OWL and SHACL artifacts, then a queryable graph connected to synthetic relational data and contract evidence. Keep normalization, deterministic auditing and operational workflows separate from semantic modeling. No production data or carrier integrations.
 
 Acceptance: answer competency questions deterministically, trace facts to their sources and keep tenant identities isolated.
 
