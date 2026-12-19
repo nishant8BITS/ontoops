@@ -4,6 +4,18 @@
 **Status:** Open research hypothesis, not an established conclusion.  
 **Context:** OntoOps Chapters 1–2 completed conceptually; revisit throughout the practical chapters.
 
+## Refined project vision and boundary
+
+**Vision:** We don't build the intelligence. We build the business understanding that intelligence operates on.
+
+**Mission:** OntoOps is a semantic infrastructure layer that transforms fragmented business knowledge into a unified, queryable and machine-interpretable environment for AI agents.
+
+The central project deliverable is the semantic environment, not the agent. Ontology is foundational domain meaning; semantic infrastructure additionally includes source mappings, facts, reasoning, validation, provenance, historical decisions and discoverable business capabilities. Existing frontier models and agent clients consume this environment, initially through a read-only MCP server; MCP is an access mechanism, not the semantic model itself. Keep API/SDK and alternative representations possible.
+
+Graphify (codebase knowledge) is a useful conceptual analogy: OntoOps investigates business meaning across databases, documents, executable logic and recorded decisions. See [Graphify](https://github.com/Graphify-Labs/graphify). A decision record captures what was decided, the evidence available, governing policy and recorded justification or outcome; it does not invent an unrecorded rationale or substitute for future decision-making.
+
+The immediate research question is: **What is the minimum semantic infrastructure required to enable intelligent agents to understand and reason about a business reliably?** The broader agent-native architecture question below remains open. Use existing agent clients and compatible models rather than building a general-purpose planner or orchestration framework. Operational capabilities can be exposed later with explicit authority; they are not prerequisites for useful read-only question answering.
+
 ## The motivation
 
 Traditional enterprise software maps real-world entities, relationships, rules and processes into code, schemas, databases, documents and workflows. Much of the knowledge needed to operate the enterprise nevertheless remains distributed across applications, departments, people, conversations and institutional practices.
@@ -74,7 +86,7 @@ An ontology can describe how an invoice, shipment, charge, contract, discrepancy
 
 ## Proposed comparative experiments
 
-Hold the agent model, tasks, evaluation fixtures, external simulator and mandatory safety enforcement as constant as practicable; vary the information and abstractions presented to the agent. Include a deterministic workflow baseline to avoid assuming an LLM is necessary. Use identical authoritative facts and policy rules where applicable, distinguishing access from representation.
+First evaluate read-only invoice auditing and business question answering. Compare ordinary schema/API tools over MCP with semantic tools over the same protocol where practical to isolate semantic benefit from protocol or interface quality. Hold the agent model, tasks, evaluation fixtures, external simulator and mandatory safety enforcement as constant as practicable; vary the information and abstractions presented to the agent. Include a deterministic workflow baseline to avoid assuming an LLM is necessary. Use identical authoritative facts and policy rules where applicable, distinguishing access from representation.
 
 | Variant | What changes | Research question |
 |---|---|---|
@@ -119,7 +131,7 @@ Negative results are useful. Extract generic frameworks only when evidence warra
 
 ## Relationship to the learning roadmap
 
-Continue Chapter 3 (practical ontology engineering and knowledge graphs) using the scoped invoice auditing case. Learn and apply established techniques before inventing new ones. Build incremental, testable capabilities in later chapters: semantic integration, operational actions, agents and bounded autonomy. Revisit this research question at each milestone with evidence, limitations and revised hypotheses.
+Continue Chapter 3 (practical ontology engineering and knowledge graphs) using the scoped invoice auditing case. Learn and apply established techniques before inventing new ones. Build incremental, testable capabilities in later chapters: semantic integration, discoverable business functions and governed actions, MCP access for existing agents, and comparative evaluations. Any bounded autonomy experiment is secondary and uses external agent clients or a small test harness, not a new general agent framework. Revisit this research question at each milestone with evidence, limitations and revised hypotheses.
 
 The aim is not to replicate any vendor platform, or to assume every business can or should be fully automated. It is to investigate which abstractions enable humans and machines to collaboratively understand, operate and improve a business.
 
