@@ -2,6 +2,8 @@
 
 Suggested pace: 12 weeks, 5–7 hours per week; advance when the deliverables work, not simply when time elapses.
 
+**Direction:** OntoOps builds semantic infrastructure for existing agents. The first useful milestone is evidence-backed, read-only business question answering over one bounded synthetic domain. See the [research direction](research/01-agent-native-business-architecture.md).
+
 ## Phase 1 — Conceptual modeling (weeks 1–2)
 
 Study entities, identity, classes, individuals, properties, relationships, taxonomy, mereology, roles, events, state and time. Distinguish reality, conceptualization, ontology and representation. Review the history from philosophical categories to knowledge representation and Gruber's definition.
@@ -44,25 +46,25 @@ Acceptance: reject unauthorized, duplicate or unverified submissions; enforce ap
 
 Reference: [Palantir Ontology overview](https://www.palantir.com/docs/foundry/ontology/overview).
 
-## Phase 5 — Agent engineering (weeks 9–10)
+## Phase 5 — Semantic access and existing agent integration (weeks 9–10)
 
-Study tool discovery, schema generation, semantic retrieval, planning, tool calling, MCP, human approval and evaluations.
+Study tool discovery, schema generation, semantic retrieval, MCP, evidence-grounded answers, access control and evaluations.
 
-Build: a semi-autonomous agent that investigates discrepancies and prepares claims.
+Build: expose OntoOps knowledge and deterministic capabilities through a read-only MCP server. Connect existing compatible agent clients (for example Claude Code or Codex), rather than building a custom agent loop. Optionally add explicitly governed simulated actions after read-only tests pass.
 
-Acceptance: use grounded evidence, obtain approval before simulated submission, and pass tests for missing evidence and adversarial tool requests.
+Acceptance: answer competency questions with traceable evidence, handle missing and conflicting facts, and enforce access boundaries. Compare the same model with ordinary database/API access and with semantic access.
 
-## Phase 6 — Bounded autonomy (weeks 11–12)
+## Phase 6 — Comparative evaluations and bounded operation experiments (weeks 11–12)
 
-Study feedback loops, goals, durable execution, retries, escalation, stopping conditions, reconciliation and evaluation.
+Study evaluation design, decision context, feedback, uncertainty, idempotency, escalation and reconciliation as relevant to the research question.
 
-Build: a simulated recovery agent that monitors outcomes and adapts within explicit authority.
+Build: matched evaluation fixtures comparing existing agents using conventional tools, semantic context and modeled business capabilities. Optionally evaluate externally orchestrated simulated recovery tasks with explicit authority; do not build a general agent runtime.
 
-Acceptance: handle rejected claims, duplicate events, unavailable APIs, conflicting terms and refund reconciliation without unauthorized effects.
+Acceptance: assess answer correctness, traceability, abstention, token/tool usage and maintenance cost on held-out tasks. For any simulated write experiment, test duplicate events, unavailable APIs, conflicting terms and authorization. Report negative results and limitations.
 
 ## Engineering approach
 
-Start with Python, RDFLib, an OWL reasoner, pySHACL and pytest; add PostgreSQL, mapping adapters, FastAPI, LLM tool calling and durable workflows only when justified. Use synthetic data exclusively. Extract generic framework components after validating the reference application.
+Start with Python, RDFLib, an OWL reasoner, pySHACL and pytest as learning tools; add PostgreSQL, mapping adapters and an MCP server when justified. Keep interfaces and storage replaceable; compare standards-based and simpler alternatives. Existing agents are consumers, not a custom runtime deliverable. Use synthetic data exclusively. Extract generic framework components after validating the reference application.
 
 ## Learning cycle
 
