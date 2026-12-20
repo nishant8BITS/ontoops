@@ -1,0 +1,5 @@
+parcel_id,dispatch_date,service,destination_zone,chargeable_weight_kg
+TRK-001,2026-11-28,EXPRESS,2,15
+TRK-002,2026-11-29,EXPRESS,2,8
+TRK-003,2026-12-02,EXPRESS,2,15
+TRK-004,2026-12-03,EXPRESS,2,
