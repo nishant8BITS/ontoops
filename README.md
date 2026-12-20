@@ -49,6 +49,7 @@ See [ROADMAP.md](ROADMAP.md) for the curriculum and engineering milestones.
 
 - [Chapter 1 — The anatomy of an ontology](learning/02-conceptual-modeling/01-anatomy-of-an-ontology.md): conceptual foundations covered.
 - [Chapter 2 — Formal semantics and reasoning](learning/03-formal-semantics/01-formal-semantics-and-reasoning.md): concepts covered and educational Python reasoning tests passed.
-- Chapter 3 — Practical ontology engineering and knowledge graphs: next; one synthetic FedEx-style invoice auditing vertical slice.
+- [Chapter 3 — Practical ontology engineering and knowledge graphs](learning/04-practical-ontology-engineering/00-outline.md): in progress; scope agreed, initial competency questions defined.
+- [Chapter 4 — Operational ontology and governed capabilities](learning/05-operational-ontology/00-outline.md): planned; follow after Chapter 3 prerequisites.
 
 The formal RDF/OWL/SHACL implementation milestones remain open. No production runtime or autonomous execution capabilities have been implemented yet.
