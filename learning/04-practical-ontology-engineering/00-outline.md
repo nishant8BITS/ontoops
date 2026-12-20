@@ -4,6 +4,10 @@
 
 **Scope:** One fictional customer, one FedEx-style carrier, contractual invoice auditing, synthetic data only. Read-only evidence-backed question answering is the first milestone. No production integrations, autonomous actions or generic framework.
 
+## Reference case
+
+Use the [shared synthetic invoice audit case](../../examples/fedex-invoice-audit/README.md) throughout Chapters 3–6. It includes carrier invoice lines, independent shipment data, two contract rate versions, fictional contract terms, intentionally missing evidence and a manually derived answer key. Treat the answer key as evaluation-only, not an agent input. Expand only when a lesson calls for a new scenario.
+
 ## Study method
 
 Follow lessons in order. For each, complete the theory (problem, first principles, definitions, relevance to OntoOps), then the corresponding artifact, then tests or a teach-back. Record modeling questions that belong to later lessons in the parking lot instead of interrupting the current lesson. Revisit earlier decisions when competency questions or evidence require it.
@@ -34,7 +38,7 @@ Follow lessons in order. For each, complete the theory (problem, first principle
 - [ ] Lesson 8
 - [ ] Lesson 9
 
-No Chapter 3 practical artifacts or tests are claimed complete at this checkpoint.
+Reference datasets and a manual answer key have been committed; no Chapter 3 ontology implementation or automated tests are claimed complete at this checkpoint.
 
 ## Initial agreed scope and questions
 
