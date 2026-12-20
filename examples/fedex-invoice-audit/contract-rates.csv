@@ -1,0 +1,5 @@
+contract_id,rate_card_id,rate_row_id,valid_from,valid_until_exclusive,service,zone,weight_min_exclusive_kg,weight_max_inclusive_kg,transport_amount,currency
+C-001,RC-NOV,RN-01,2026-11-01,2026-12-01,EXPRESS,2,0,10,80.00,EUR
+C-001,RC-NOV,RN-02,2026-11-01,2026-12-01,EXPRESS,2,10,20,100.00,EUR
+C-001,RC-DEC,RD-01,2026-12-01,2027-01-01,EXPRESS,2,0,10,85.00,EUR
+C-001,RC-DEC,RD-02,2026-12-01,2027-01-01,EXPRESS,2,10,20,110.00,EUR
