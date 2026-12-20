@@ -28,6 +28,8 @@ References: [OWL 2 Primer](https://www.w3.org/TR/owl2-primer/), [SHACL](https://
 
 ## Phase 3 — Practical ontology engineering, knowledge graphs and semantic integration (weeks 5–6)
 
+Follow the [Chapter 3 lesson outline and checklist](learning/04-practical-ontology-engineering/00-outline.md) in order. Complete each lesson's theory before its artifact; park unrelated topics for their scheduled lesson.
+
 Study SPARQL, TBox/ABox/RBox, mappings, virtual versus materialized graphs, entity resolution, provenance and temporal validity.
 
 Build: one synthetic FedEx-style carrier invoice auditing vertical slice for one fictional customer. Start with scope, competency questions, concepts and relationships; create RDF/OWL and SHACL artifacts, then a queryable graph connected to synthetic relational data and contract evidence. Keep normalization, deterministic auditing and operational workflows separate from semantic modeling. No production data or carrier integrations.
@@ -38,11 +40,13 @@ References: [SPARQL](https://www.w3.org/TR/sparql11-query/), [R2RML](https://www
 
 ## Phase 4 — Operational ontology (weeks 7–8)
 
+Follow the [Chapter 4 lesson outline and checklist](learning/05-operational-ontology/00-outline.md) after Chapter 3 prerequisites are met.
+
 Study actions, functions, preconditions, postconditions, state machines, authorization, approval policies, idempotency, events and decision provenance.
 
-Build: a small action runtime with simulated claim submission. Operational definitions are a custom extension, not an OWL standard.
+Build: explicit business capability contracts and deterministic read-only calculations first; an optional small governed action adapter with simulated claim submission only after read-only tests pass. Operational definitions are a custom extension, not an OWL standard.
 
-Acceptance: reject unauthorized, duplicate or unverified submissions; enforce approval thresholds; record outcomes and evidence.
+Acceptance: discover and invoke read-only capabilities and trace their results to evidence. If simulated writes are enabled, reject unauthorized, duplicate or unverified submissions; enforce approval thresholds; record outcomes and evidence.
 
 Reference: [Palantir Ontology overview](https://www.palantir.com/docs/foundry/ontology/overview).
 
