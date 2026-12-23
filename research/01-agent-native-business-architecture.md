@@ -24,6 +24,14 @@ Humans have historically supplied much of the missing integration: discovering c
 
 As AI agents increasingly participate in both software development and business operations, we should question whether merely letting agents operate human-oriented software is sufficient. Agentic coding changes how software is produced; agentic operations change how it is used. Neither implies that existing storage technologies or deterministic programming should disappear.
 
+## Chapter 3 design insight — fragmentation beyond storage
+
+Enterprise knowledge is fragmented not only across storage systems, but also across representations, meanings, identities, time and authority. The ontology provides shared semantics; semantic infrastructure must connect evidence and reconcile the fragments, while exposing unresolved uncertainty.
+
+We will test this insight by retaining the clean CSV reference case as a control and creating a synthetic heterogeneous variant: PDF contract, Excel rate cards, shipment CSV and relational billing data. Preserve underlying business facts initially, then introduce distinct conflict and temporal correction scenarios. A hybrid virtual/materialized architecture is a candidate, not an established result. Normalizing every source into one database is not assumed to be necessary or cost-free.
+
+See the [Chapter 3 practical implementation plan](../learning/04-practical-ontology-engineering/02-implementation-plan.md).
+
 ## Central research question
 
 > What is the minimum set of abstractions required to represent a business in such a way that AI agents can understand it, reason about it, act within it and improve their performance over time?
