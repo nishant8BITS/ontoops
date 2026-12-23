@@ -8,6 +8,11 @@
 
 Use the [shared synthetic invoice audit case](../../examples/fedex-invoice-audit/README.md) throughout Chapters 3–6. It includes carrier invoice lines, independent shipment data, two contract rate versions, fictional contract terms, intentionally missing evidence and a manually derived answer key. Treat the answer key as evaluation-only, not an agent input. Expand only when a lesson calls for a new scenario.
 
+## Learning notes and implementation
+
+- [Consolidated learning notes and design decisions](01-learning-notes.md)
+- [Step-by-step practical implementation plan](02-implementation-plan.md)
+
 ## Study method
 
 Follow lessons in order. For each, complete the theory (problem, first principles, definitions, relevance to OntoOps), then the corresponding artifact, then tests or a teach-back. Record modeling questions that belong to later lessons in the parking lot instead of interrupting the current lesson. Revisit earlier decisions when competency questions or evidence require it.
@@ -26,19 +31,27 @@ Follow lessons in order. For each, complete the theory (problem, first principle
 | 8. Reasoning, validation and querying | Entailment, consistency vs conformance, SHACL, SPARQL, unknown vs false, deterministic calculations | Shapes, queries, calculation functions and tests | Answer competency questions and handle invalid, missing and contradictory information correctly |
 | 9. Provenance, modularization and evolution | Evidence lineage, validity time vs knowledge time, rule/model versioning, modular boundaries, regression and migration | Provenance model and versioned ontology | Explain historical findings with original evidence; demonstrate a controlled change with regression checks |
 
-## Current learning checkpoint (20 December 2026)
+## Current learning checkpoint (23 December 2026)
 
-- [x] Lesson 1 — initial scope discussed and agreed conceptually.
-- [ ] Lesson 2 — initial questions identified; precise acceptance criteria and artifact pending.
-- [ ] Lesson 3 — next theory session.
-- [ ] Lesson 4
-- [ ] Lesson 5
-- [ ] Lesson 6
-- [ ] Lesson 7
-- [ ] Lesson 8
-- [ ] Lesson 9
+Theory progress (separate from implementation):
 
-Reference datasets and a manual answer key have been committed; no Chapter 3 ontology implementation or automated tests are claimed complete at this checkpoint.
+- [x] Lesson 1 — initial scope and business problem.
+- [x] Lesson 2 — initial competency questions.
+- [x] Lesson 3 — knowledge acquisition and heterogeneous source considerations.
+- [x] Lesson 4 — conceptual design and audit finding modeling.
+- [x] Lesson 5 — formal ontology concepts and exercises.
+- [x] Lesson 6 — semantic mapping and identity.
+- [x] Lesson 7 — virtual, materialized and hybrid knowledge graphs.
+- [x] Lesson 8 — reasoning, validation, querying and computation theory.
+- [x] Lesson 9 — provenance, temporal knowledge and superseding historical findings.
+
+Practical progress:
+
+- [x] V1 synthetic CSV reference data and manual expected answers.
+- [ ] Step 1 — V2 heterogeneous fixture and source inventory (next).
+- [ ] Steps 2–8 — precise competency tests, conceptual and formal model, mappings, graph, reasoning, validation, provenance and regression tests.
+
+Theory coverage is not evidence that the implementation is complete. See the [implementation plan](02-implementation-plan.md) for individual acceptance gates.
 
 ## Initial agreed scope and questions
 
@@ -50,11 +63,11 @@ Include invoices and invoice lines, shipments (independent identity and lifecycl
 4. What was the expected cost based on the applicable contract?
 5. What evidence supports the findings?
 
-During Lesson 2, refine the questions with currency, time period, aggregation grain, verified vs unknown findings, and expected evidence.
+During practical implementation, refine the questions with currency, time period, aggregation grain, verified vs unknown findings, and expected evidence.
 
 ## Parking lot
 
-- Lesson 4/8: modeling dependent discrepancies without double-counting; distinguish computational dependencies from evidence-backed causal claims. Decide after the conceptual model and competency questions are specified.
+- Implementation: test separate dependent monetary discrepancies without double-counting; distinguish computational dependencies from evidence-backed causal claims. Independent surcharge-error attribution remains a separate extension scenario.
 - Chapter 4: business capabilities, policies, decision records and optional simulated actions.
 - Chapter 5: MCP integration with existing agents.
 - Chapter 6: controlled comparisons against non-ontology baselines.
