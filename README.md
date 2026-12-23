@@ -37,7 +37,7 @@ See [ROADMAP.md](ROADMAP.md) for the curriculum and engineering milestones.
 
 ## Design principles
 
-- Separate semantics from physical storage.
+- Unify business meaning without requiring unified physical storage; reconcile representations, identities, time and authority as well as storage formats.
 - Distinguish ontology definitions, instance knowledge, mappings and action execution.
 - Keep deterministic business logic and authorization outside the LLM.
 - Make decisions traceable to evidence and policies.
@@ -49,7 +49,7 @@ See [ROADMAP.md](ROADMAP.md) for the curriculum and engineering milestones.
 
 - [Chapter 1 — The anatomy of an ontology](learning/02-conceptual-modeling/01-anatomy-of-an-ontology.md): conceptual foundations covered.
 - [Chapter 2 — Formal semantics and reasoning](learning/03-formal-semantics/01-formal-semantics-and-reasoning.md): concepts covered and educational Python reasoning tests passed.
-- [Chapter 3 — Practical ontology engineering and knowledge graphs](learning/04-practical-ontology-engineering/00-outline.md): in progress; scope agreed, initial competency questions defined.
+- [Chapter 3 — Practical ontology engineering and knowledge graphs](learning/04-practical-ontology-engineering/00-outline.md): theory covered; [learning notes](learning/04-practical-ontology-engineering/01-learning-notes.md) consolidated. [Practical implementation](learning/04-practical-ontology-engineering/02-implementation-plan.md) begins with a heterogeneous synthetic source fixture.
 - [Chapter 4 — Operational ontology and governed capabilities](learning/05-operational-ontology/00-outline.md): planned; follow after Chapter 3 prerequisites.
 
-The formal RDF/OWL/SHACL implementation milestones remain open. No production runtime or autonomous execution capabilities have been implemented yet.
+The Chapter 3 implementation milestones (including the candidate RDF/OWL/SHACL experiment) remain open. No production runtime or autonomous execution capabilities have been implemented yet.
