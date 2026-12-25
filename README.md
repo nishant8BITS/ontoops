@@ -8,7 +8,7 @@
 
 OntoOps is a semantic infrastructure layer that transforms fragmented business knowledge into a unified, queryable and machine-interpretable environment for AI agents.
 
-OntoOps is an experimental open-source learning and research project. Ontology is our starting point; semantic infrastructure is what we aspire to build. Existing agents are consumers, not a component we need to reinvent.
+OntoOps is an experimental open-source learning and research project. Ontology is our starting point; semantic infrastructure is what we aspire to build. Existing agents can be both producers and consumers of business knowledge; OntoOps investigates the infrastructure they operate on, not a new foundation model or general-purpose agent runtime.
 
 ## Scope
 
@@ -30,6 +30,10 @@ We start with a synthetic enterprise spend example and extract reusable abstract
 [Research question 01 — What is the architecture of an agent-native business?](research/01-agent-native-business-architecture.md)
 
 What is the minimum semantic infrastructure required to enable intelligent agents to understand and reason about a business reliably? We investigate ontology as one candidate component, not a predetermined answer, and compare representations using the same existing agent, tasks and underlying evidence. Governed operational capabilities are a later extension.
+
+[Research question 02 — The business knowledge lifecycle in an agent-native enterprise](research/02-business-knowledge-lifecycle.md)
+
+How can humans and agents collaboratively acquire, reconcile, verify, maintain and utilize evolving business understanding? We investigate interactive knowledge acquisition, tacit knowledge, clarification, evidence, decisions and the relationship between explicit business understanding and executable behavior, without prejudging the right abstractions.
 
 ## Roadmap
 
