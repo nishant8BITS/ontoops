@@ -61,6 +61,12 @@ Candidate identity case: invoice tracking_no and shipment parcel_id refer to the
 
 Each extension must have its own explicit scenario, source authority rules and expected outcomes. Do not silently mutate the original fixture.
 
+### Research extension — interactive knowledge acquisition
+
+The [business knowledge lifecycle research note](../../research/02-business-knowledge-lifecycle.md) motivates a separate experiment after the core fixture is reproducible. Provide raw synthetic source documents and an initially incomplete domain model; let an existing agent discover gaps and propose evidence-backed knowledge, including targeted clarification questions. Use synthetic expert responses, withhold them until requested, preserve interpretation and decision provenance, and distinguish contractual obligations from internal audit policy. Compare against conventional approaches using matched evidence and measure both human acquisition/maintenance effort and downstream answer quality.
+
+Do not require a prebuilt decision graph or any particular rule engine. The architecture and execution representation remain open research questions. This is a proposed extension, not a new requirement for completing the original eight implementation steps.
+
 ## Completion conditions before Chapter 4
 
 - The source inputs are reproducible and synthetic, and their authority/limitations are documented.
