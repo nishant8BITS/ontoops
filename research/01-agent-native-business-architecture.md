@@ -10,7 +10,7 @@
 
 **Mission:** OntoOps is a semantic infrastructure layer that transforms fragmented business knowledge into a unified, queryable and machine-interpretable environment for AI agents.
 
-The central project deliverable is the semantic environment, not the agent. Ontology is foundational domain meaning; semantic infrastructure additionally includes source mappings, facts, reasoning, validation, provenance, historical decisions and discoverable business capabilities. Existing frontier models and agent clients consume this environment, initially through a read-only MCP server; MCP is an access mechanism, not the semantic model itself. Keep API/SDK and alternative representations possible.
+The central project deliverable is the semantic environment, not the agent. Ontology is foundational domain meaning; semantic infrastructure additionally includes source mappings, facts, reasoning, validation, provenance, historical decisions and discoverable business capabilities. Existing frontier models and agent clients consume this environment, initially through a read-only MCP server; they may also assist with the acquisition and reviewed evolution of business knowledge. MCP is an access mechanism, not the semantic model itself. Keep API/SDK and alternative representations possible.
 
 Graphify (codebase knowledge) is a useful conceptual analogy: OntoOps investigates business meaning across databases, documents, executable logic and recorded decisions. See [Graphify](https://github.com/Graphify-Labs/graphify). A decision record captures what was decided, the evidence available, governing policy and recorded justification or outcome; it does not invent an unrecorded rationale or substitute for future decision-making.
 
@@ -31,6 +31,12 @@ Enterprise knowledge is fragmented not only across storage systems, but also acr
 We will test this insight by retaining the clean CSV reference case as a control and creating a synthetic heterogeneous variant: PDF contract, Excel rate cards, shipment CSV and relational billing data. Preserve underlying business facts initially, then introduce distinct conflict and temporal correction scenarios. A hybrid virtual/materialized architecture is a candidate, not an established result. Normalizing every source into one database is not assumed to be necessary or cost-free.
 
 See the [Chapter 3 practical implementation plan](../learning/04-practical-ontology-engineering/02-implementation-plan.md).
+
+## Related research — the business knowledge lifecycle
+
+Our follow-up discussion investigates how the semantic environment is constructed and maintained, not only how agents consume it. Business understanding can remain implicit in human expertise, communications and executable artifacts; acquiring it may require eliciting clarifications and recording authorized decisions, not simply parsing documents.
+
+See [Research question 02 — The business knowledge lifecycle in an agent-native enterprise](02-business-knowledge-lifecycle.md) for the refined hypotheses, candidate knowledge dimensions, interactive lifecycle and comparative experiments. The inquiry remains open to new abstractions as well as existing technologies; the existing decision-engine implementation is an example of the problem, not an architectural requirement.
 
 ## Central research question
 
@@ -135,11 +141,11 @@ Potential experiments: identify a modeling gap from a failed competency question
 - Feedback improves performance on training cases but degrades held-out cases.
 - A richer semantic model increases apparent confidence without improving grounded correctness.
 
-Negative results are useful. Extract generic frameworks only when evidence warrants it.
+Negative results are useful. Develop new or generic abstractions when evidence warrants it; do not constrain the inquiry to existing implementation paradigms.
 
 ## Relationship to the learning roadmap
 
-Continue Chapter 3 (practical ontology engineering and knowledge graphs) using the scoped invoice auditing case. Learn and apply established techniques before inventing new ones. Build incremental, testable capabilities in later chapters: semantic integration, discoverable business functions and governed actions, MCP access for existing agents, and comparative evaluations. Any bounded autonomy experiment is secondary and uses external agent clients or a small test harness, not a new general agent framework. Revisit this research question at each milestone with evidence, limitations and revised hypotheses.
+Continue Chapter 3 (practical ontology engineering and knowledge graphs) using the scoped invoice auditing case. Use established techniques as experimental candidates, but investigate their assumptions and consider new abstractions when concrete evidence warrants them. Build incremental, testable capabilities in later chapters: semantic integration, discoverable business functions and governed actions, MCP access for existing agents, and comparative evaluations. Any bounded autonomy experiment is secondary and uses external agent clients or a small test harness, not a new general agent framework. Revisit this research question at each milestone with evidence, limitations and revised hypotheses.
 
 The aim is not to replicate any vendor platform, or to assume every business can or should be fully automated. It is to investigate which abstractions enable humans and machines to collaboratively understand, operate and improve a business.
 
